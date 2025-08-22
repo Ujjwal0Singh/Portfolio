@@ -1,0 +1,133 @@
+/* Basic reset */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+/* Navbar container */
+.navbar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 1rem 2rem;
+  width: 100%;
+  position: fixed;
+  top: 0;
+  left: 0;
+  z-index: 100;
+  background: rgba(255, 255, 255, 0.1); /* Transparent background */
+  backdrop-filter: blur(10px); /* Blur effect for better contrast */
+  transition:
+    background 0.3s ease,
+    box-shadow 0.3s ease;
+  box-shadow: 0px 4px 6px rgba(0, 0, 0, 0.05);
+}
+
+/* Change background and shadow on scroll */
+.navbar.scrolled {
+  background: rgba(255, 255, 255, 0.8); /* Slightly more opaque on scroll */
+  box-shadow: 0px 6px 12px rgba(0, 0, 0, 0.15);
+}
+
+/* Navbar links */
+.nav-links {
+  list-style: none;
+  display: flex;
+  gap: 1.5rem;
+}
+
+.nav-links li {
+  transition: transform 0.3s ease;
+}
+
+.nav-links li:hover {
+  transform: translateY(-3px);
+}
+
+.nav-links a {
+  text-decoration: none;
+  color: #333;
+  font-size: 1.2rem;
+  font-weight: 500;
+  transition: color 0.3s ease;
+}
+
+.nav-links a:hover {
+  color: #007bff;
+}
+
+/* Logo styling */
+.logo {
+  font-size: 1.5rem;
+  font-weight: 700;
+  color: #333;
+  cursor: pointer;
+  transition: color 0.3s ease;
+}
+
+.logo:hover {
+  color: #007bff;
+}
+
+/* Sticky navbar */
+body {
+  padding-top: 80px; /* Offset for fixed navbar */
+}
+
+/* Media query for responsiveness */
+@media (max-width: 768px) {
+  .nav-links {
+    flex-direction: column;
+    gap: 1rem;
+    background-color: rgba(255, 255, 255, 0.9);
+    position: absolute;
+    top: 60px;
+    right: 0;
+    width: 100%;
+    text-align: center;
+    padding: 1rem 0;
+  }
+
+  .nav-links li {
+    margin: 0.5rem 0;
+  }
+}
+
+.nav-links {
+  display: flex;
+  gap: 20px; /* Space between icons */
+  list-style: none;
+}
+
+.nav-links a {
+  color: inherit; /* Inherits text color from navbar */
+  text-decoration: none;
+  display: flex;
+  align-items: center;
+}
+
+.nav-icon {
+  font-size: 1.5rem; /* Adjust icon size */
+  transition: transform 0.2s ease;
+}
+
+.nav-icon:hover {
+  transform: scale(1.1); /* Slight zoom on hover */
+}
+
+.logo {
+  display: flex;
+  align-items: center;
+  gap: 8px; /* Space between icons/text */
+}
+
+.logo-icon {
+  font-size: 1.8rem;
+  color: #61dafb; /* Custom color (e.g., React blue) */
+}
+
+.logo-initials {
+  font-weight: bold;
+  font-size: 1.5rem;
+}
